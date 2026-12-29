@@ -4,8 +4,8 @@ from typing import Sequence
 from sqlalchemy import exc
 
 from receipt_helper import db
-from receipt_helper.enums import ClearanceEnum, ReceiptStatusEnum
-from receipt_helper.model.log import Log, LogType
+from receipt_helper.enums import ClearanceEnum, LogTypeEnum, ReceiptStatusEnum
+from receipt_helper.model.log import Log
 from receipt_helper.model.receipt import File, Receipt
 from receipt_helper.model.user import User
 
@@ -175,7 +175,7 @@ def delete_user(id: int) -> bool:
 
 def log_action(
     action: str,
-    log_type: LogType,
+    log_type: LogTypeEnum,
     actionBy: int,
     receipt: int | None = None,
     user: int | None = None,

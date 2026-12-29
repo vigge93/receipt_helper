@@ -16,7 +16,7 @@ from flask import (
 )
 
 from receipt_helper import database
-from receipt_helper.auth import cfo_required, login_required
+from receipt_helper.auth import cfo_or_auditor_required, cfo_required, login_required
 from receipt_helper.database import (
     change_receipt_status,
     get_all_receipts,
@@ -38,14 +38,14 @@ bp = Blueprint("cfo", __name__, url_prefix="/cfo")
 
 @bp.route("/")
 @login_required
-@cfo_required
+@cfo_or_auditor_required
 def index():
     return render_template("cfo/index.html")
 
 
 @bp.route("/view_receipts")
 @login_required
-@cfo_required
+@cfo_or_auditor_required
 def view_receipts():
     receipts = get_all_receipts()
     return render_template("cfo/view_receipts.html", receipts=receipts)
@@ -53,7 +53,7 @@ def view_receipts():
 
 @bp.route("/view_archived_receipts")
 @login_required
-@cfo_required
+@cfo_or_auditor_required
 def view_archived_receipts():
     receipts = get_all_receipts(archived=True)
 
@@ -62,7 +62,7 @@ def view_archived_receipts():
 
 @bp.route("/get_receipts")
 @login_required
-@cfo_required
+@cfo_or_auditor_required
 def get_receipts():
     file = tempfile.NamedTemporaryFile("w+b", suffix=".zip")
     make_archive(

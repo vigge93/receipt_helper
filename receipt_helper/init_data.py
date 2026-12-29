@@ -6,8 +6,8 @@ from werkzeug.security import generate_password_hash
 from receipt_helper.enums import (
     STATUS_COLOR_MAP,
     ClearanceEnum,
-    ReceiptStatusEnum,
     LogTypeEnum,
+    ReceiptStatusEnum,
 )
 from receipt_helper.model.log import LogType
 from receipt_helper.model.receipt import Receipt, ReceiptStatus

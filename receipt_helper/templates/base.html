@@ -30,7 +30,7 @@
                 {% if ClearanceEnum.Admin in ClearanceEnum(g.user.userTypeId) %}
                     <a class="navbar-text btn btn-primary p-2" style="color: white;" href="{{ url_for('admin.index') }}">Admin</a>
                 {% endif %}
-                {% if ClearanceEnum.CFO in ClearanceEnum(g.user.userTypeId) %}
+                {% if ClearanceEnum.CFO in ClearanceEnum(g.user.userTypeId) or ClearanceEnum.Auditor in ClearanceEnum(g.user.userTypeId) %}
                     <a class="navbar-text btn btn-primary p-2" style="color: white;" href="{{ url_for('cfo.index') }}">Ekonomi</a>
                 {% endif %}
             </div>

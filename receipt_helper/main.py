@@ -130,8 +130,10 @@ def view_receipt(id: int):
         abort(404, "Kvitto hittades ej!")
 
     owns_receipt = receipt.userId == g.user.id
-    is_cfo = ClearanceEnum.CFO in ClearanceEnum(g.user.userTypeId)
-    authorized = owns_receipt or is_cfo
+    is_cfo_or_auditor = (
+        ClearanceEnum(g.user.userTypeId) & (ClearanceEnum.CFO | ClearanceEnum.Auditor)
+    ) != 0
+    authorized = owns_receipt or is_cfo_or_auditor
     if receipt is None or not authorized:
         abort(404, "Kvitto hittades ej!")
 
@@ -146,8 +148,10 @@ def get_receipt_document(id: int):
         return abort(404, "Kvitto hittades ej!")
 
     owns_receipt = receipt.userId == g.user.id
-    is_cfo = ClearanceEnum.CFO in ClearanceEnum(g.user.userTypeId)
-    authorized = owns_receipt or is_cfo
+    is_cfo_or_auditor = (
+        ClearanceEnum(g.user.userTypeId) & (ClearanceEnum.CFO | ClearanceEnum.Auditor)
+    ) != 0
+    authorized = owns_receipt or is_cfo_or_auditor
     if receipt is None or not authorized:
         abort(404, "Kvitto hittades ej!")
 

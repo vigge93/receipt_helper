@@ -18,6 +18,7 @@
                             <small>{{"{0:.2f}".format(receipt.amount/100)}}kr</small>
                             <small style="background: {{ receipt.status.displayColor }};">Status: {{receipt.status.displayName}}</small>
                         </div>
+                        {%- if ClearanceEnum.CFO in ClearanceEnum(g.user.userTypeId) %}
                         <b>Flytta till:</b>
                         <div class="d-flex my-2">
                             {% if receipt.status.id == ReceiptStatusEnum.Pending.value %}
@@ -28,6 +29,7 @@
                                 <a class="btn btn-danger p-2 mx-2"  href="{{ url_for('cfo.move_receipt_to_submitted', id=receipt.id )}}">Pågående</a>
                             {% endif %}
                         </div>
+                        {% endif %}
                     </div>
                 </div>
             </div>

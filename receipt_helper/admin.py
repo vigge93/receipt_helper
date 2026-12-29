@@ -230,6 +230,20 @@ def make_cfo(id: int):
     return redirect(url_for("admin.list_users"))
 
 
+@bp.route("/<int:id>/make_auditor")
+@login_required
+@admin_required
+def make_auditor(id: int):
+    validate_user_id(id)
+    if not add_user_role(id, ClearanceEnum.Auditor):
+        flash("Användare hittades inte!")
+        return redirect(url_for("admin.list_users"))
+    log_action(
+        f"användare befodrad till revisor", LogTypeEnum.Admin, g.user.id, user=id
+    )
+    return redirect(url_for("admin.list_users"))
+
+
 @bp.route("/<int:id>/remove_admin")
 @login_required
 @admin_required
@@ -256,6 +270,20 @@ def remove_cfo(id: int):
         flash("Användare hittades inte!")
         return redirect(url_for("admin.list_users"))
     log_action(f"användare degraderad från CFO", LogTypeEnum.Admin, g.user.id, user=id)
+    return redirect(url_for("admin.list_users"))
+
+
+@bp.route("/<int:id>/remove_auditor")
+@login_required
+@admin_required
+def remove_auditor(id: int):
+    validate_user_id(id)
+    if not remove_user_role(id, ClearanceEnum.Auditor):
+        flash("Användare hittades inte!")
+        return redirect(url_for("admin.list_users"))
+    log_action(
+        f"användare degraderad från revisor", LogTypeEnum.Admin, g.user.id, user=id
+    )
     return redirect(url_for("admin.list_users"))
 
 

@@ -16,9 +16,9 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from receipt_helper.database import (
     get_user,
     get_user_by_email,
+    log_action,
     update_user_last_login,
     update_user_password,
-    log_action,
 )
 from receipt_helper.enums import ClearanceEnum, LogTypeEnum, ReceiptStatusEnum
 from receipt_helper.forms.auth_forms import ChangePasswordForm, LoginForm
@@ -60,6 +60,20 @@ def cfo_required(view):
     @functools.wraps(view)
     def wrapped_view(**kwargs):
         if g.user and (g.user.userTypeId & ClearanceEnum.CFO) != 0:
+            return view(**kwargs)
+
+        return logout()
+
+    return wrapped_view
+
+
+def cfo_or_auditor_required(view):
+    @functools.wraps(view)
+    def wrapped_view(**kwargs):
+        if (
+            g.user
+            and (g.user.userTypeId & (ClearanceEnum.CFO | ClearanceEnum.Auditor)) != 0
+        ):
             return view(**kwargs)
 
         return logout()

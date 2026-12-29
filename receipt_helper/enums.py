@@ -1,4 +1,4 @@
-from enum import Enum, IntEnum, IntFlag, auto, unique
+from enum import IntEnum, IntFlag, unique
 
 
 @unique
@@ -6,6 +6,7 @@ class ClearanceEnum(IntFlag):
     User = 1
     Admin = 2
     CFO = 4
+    Auditor = 8
 
 
 @unique
